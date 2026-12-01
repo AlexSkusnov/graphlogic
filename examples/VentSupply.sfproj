@@ -1,0 +1,1929 @@
+{
+  "project": {
+    "global_variables": [
+      {
+        "name": "SPPreheat",
+        "type": "INT",
+        "initial": 40,
+        "comment": "уставка прогрева"
+      },
+      {
+        "name": "SPwaterStop",
+        "type": "INT",
+        "initial": 25,
+        "comment": "уставка дежурного режима (уставка рабочего - по таблице)"
+      },
+      {
+        "name": "SPwaterMin",
+        "type": "INT",
+        "initial": 15,
+        "comment": "Ymin: 5% -> 15%"
+      },
+      {
+        "name": "SPwaterAlarm",
+        "type": "INT",
+        "initial": 7,
+        "comment": "заморозка по воде"
+      },
+      {
+        "name": "YminGoodCond",
+        "type": "INT",
+        "initial": 5,
+        "comment": "минимальный % открытия клапана"
+      },
+      {
+        "name": "YminBadCond",
+        "type": "INT",
+        "initial": 15,
+        "comment": "минимальный % открытия клапана"
+      },
+      {
+        "name": "StartP1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "diPdsFilterP1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "diRunPumpP1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "diAlarmPowerPumpP1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "diTsP1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "diPdsP1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "diRunP1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "diAlarmP1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "diAlarmPowerP1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "rTout",
+        "type": "REAL",
+        "initial": 20
+      },
+      {
+        "name": "rTheatP1",
+        "type": "REAL",
+        "initial": 30
+      },
+      {
+        "name": "rTsupplyP1",
+        "type": "REAL",
+        "initial": 20
+      },
+      {
+        "name": "SPsupplyP1",
+        "type": "INT",
+        "initial": 21
+      },
+      {
+        "name": "SPsupplyMinP1",
+        "type": "INT",
+        "initial": 15
+      },
+      {
+        "name": "PreheatMaxTimeP1",
+        "type": "INT",
+        "initial": 5,
+        "comment": "время прогрева в минутах"
+      },
+      {
+        "name": "AL_KMP1",
+        "type": "BOOL",
+        "initial": false
+      }
+    ],
+    "io_nodes": [],
+    "name": "VentSupply",
+    "pous": [
+      {
+        "in_outs": [],
+        "inputs": [],
+        "kind": "program",
+        "lang": "Stateflow",
+        "locals": [
+          {
+            "name": "Reset",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "AlarmFire",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "Winter",
+            "type": "BOOL",
+            "initial": false
+          }
+        ],
+        "name": "PLC_PRG",
+        "outputs": [],
+        "stateflow_model": {
+          "composition": "AND",
+          "name": "PLC_PRG",
+          "states": [
+            {
+              "actions": {
+                "during": "PRG_P1(iReset := Reset, iAlarmFire := AlarmFire, iWinter := Winter);",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "state1",
+              "substates": [],
+              "transitions": []
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "state2",
+              "substates": [],
+              "transitions": []
+            }
+          ]
+        },
+        "table_col_widths": [
+          473
+        ],
+        "layout": {
+          "PLC_PRG": {
+            "x": 50,
+            "y": 50
+          },
+          "state1": {
+            "x": 70,
+            "y": 100,
+            "w": 184
+          },
+          "state2": {
+            "x": 331,
+            "y": 97
+          }
+        },
+        "varTableColWidths": [
+          null,
+          null,
+          null,
+          92
+        ]
+      },
+      {
+        "name": "FB_HeatCoolP",
+        "kind": "functionblock",
+        "lang": "Stateflow",
+        "stateflow_model": {
+          "name": "FB_HeatCoolP",
+          "composition": "AND",
+          "states": [
+            {
+              "name": "stMain",
+              "composition": "OR",
+              "actions": {
+                "entry": "",
+                "during": "",
+                "exit": ""
+              },
+              "transitions": [],
+              "substates": [
+                {
+                  "name": "stSummerStop",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "oFan:= FALSE; oPump:= FALSE; orYheat:= 0; orYcool:= 0;",
+                    "exit": ""
+                  },
+                  "transitions": [
+                    {
+                      "condition": "Start AND NOT Alarm",
+                      "target": "stSummerCool",
+                      "label_width": 74,
+                      "label_pos": 0.1336206896551724
+                    },
+                    {
+                      "condition": "Winter",
+                      "target": "stWinterStop",
+                      "label_width": 62,
+                      "label_pos": 0.3130367366412214
+                    }
+                  ],
+                  "substates": [],
+                  "is_default": true
+                },
+                {
+                  "name": "stSummerCool",
+                  "composition": "AND",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [
+                    {
+                      "condition": "NOT Start OR Alarm",
+                      "target": "stSummerStop",
+                      "label_width": 76,
+                      "label_pos": 0.13577586206896552
+                    },
+                    {
+                      "condition": "Winter",
+                      "target": "stWinterHeat",
+                      "label_width": 60,
+                      "label_pos": 0.4034978693181818
+                    }
+                  ],
+                  "substates": [
+                    {
+                      "name": "state1",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "",
+                        "during": "oFan:= TRUE; oPump:= FALSE; orYheat:= 0;",
+                        "exit": ""
+                      },
+                      "transitions": [],
+                      "substates": []
+                    },
+                    {
+                      "name": "state2",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "",
+                        "during": "coolPID(ACTUAL:= irSPsupply, SET_POINT:= irTsupply, KP:= 3, TN:= 80, Y_MAX:= 100); orYcool:= coolPID.Y;",
+                        "exit": ""
+                      },
+                      "transitions": [],
+                      "substates": []
+                    }
+                  ]
+                },
+                {
+                  "name": "stWinterStop",
+                  "composition": "AND",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [
+                    {
+                      "condition": "Start AND NOT Alarm",
+                      "target": "stWinterHeat",
+                      "label_width": 76,
+                      "label_pos": 0.3179190751445087
+                    },
+                    {
+                      "condition": "NOT Winter",
+                      "target": "stSummerStop",
+                      "label_width": 84,
+                      "label_pos": 0.3205510496183206
+                    }
+                  ],
+                  "substates": [
+                    {
+                      "name": "state3",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "",
+                        "during": "oFan:= FALSE; oPump:= TRUE; orYcool:= 0;",
+                        "exit": ""
+                      },
+                      "transitions": [],
+                      "substates": []
+                    },
+                    {
+                      "name": "state4",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [],
+                      "substates": [
+                        {
+                          "name": "state5",
+                          "composition": "OR",
+                          "actions": {
+                            "entry": "",
+                            "during": "waterPID(ACTUAL:= irTheat, SET_POINT:= SPwaterStop, KP:= 3, TN:= 80, Y_MAX:= 100); orYheat:= waterPID.Y;",
+                            "exit": ""
+                          },
+                          "transitions": [
+                            {
+                              "condition": "iTS",
+                              "target": "state6",
+                              "label_width": 60,
+                              "label_pos": 0.25471698113207547
+                            }
+                          ],
+                          "substates": [],
+                          "is_default": true
+                        },
+                        {
+                          "name": "state6",
+                          "composition": "OR",
+                          "actions": {
+                            "entry": "",
+                            "during": "orYheat:= 100;",
+                            "exit": ""
+                          },
+                          "transitions": [
+                            {
+                              "condition": "NOT iTS",
+                              "target": "state5",
+                              "label_pos": 0.2361111111111111,
+                              "label_width": 70
+                            }
+                          ],
+                          "substates": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "stWinterHeat",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [
+                    {
+                      "condition": "NOT Start OR Alarm",
+                      "target": "stWinterStop",
+                      "label_width": 76,
+                      "label_pos": 0.3352601156069364
+                    },
+                    {
+                      "condition": "NOT Winter",
+                      "target": "stSummerCool",
+                      "label_width": 84,
+                      "label_pos": 0.44877485795454547
+                    }
+                  ],
+                  "substates": [
+                    {
+                      "name": "stPreheat",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "",
+                        "during": "oFan:= FALSE; oPump:= TRUE; orYheat:= 100; orYcool:= 0;",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "irTheat >= SPpreheat",
+                          "target": "stHeating",
+                          "label_width": 80,
+                          "label_pos": 0.2523364485981308
+                        }
+                      ],
+                      "substates": [],
+                      "is_default": true
+                    },
+                    {
+                      "name": "stHeating",
+                      "composition": "AND",
+                      "actions": {
+                        "entry": "",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "warnFreezeWater",
+                          "target": "stPreheat",
+                          "label_width": 118,
+                          "label_pos": 0.2523364485981308
+                        }
+                      ],
+                      "substates": [
+                        {
+                          "name": "state7",
+                          "composition": "OR",
+                          "actions": {
+                            "entry": "",
+                            "during": "oFan:= TRUE; oPump:= TRUE; orYcool:= 0;",
+                            "exit": ""
+                          },
+                          "transitions": [],
+                          "substates": []
+                        },
+                        {
+                          "name": "state8",
+                          "composition": "OR",
+                          "actions": {
+                            "entry": "",
+                            "during": "",
+                            "exit": ""
+                          },
+                          "transitions": [],
+                          "substates": [
+                            {
+                              "name": "state9",
+                              "composition": "OR",
+                              "actions": {
+                                "entry": "",
+                                "during": "heatPID(ACTUAL:= irTsupply, SET_POINT:= irSPsupply, KP:= 3, TN:= 80, Y_MIN:= YMin, Y_MAX:= 100); waterPID(ACTUAL:= irTheat, SET_POINT:= SPwaterTable.OUT, KP:= 3, TN:= 80, Y_MAX:= 100); orYheat:= MAX(heatPID.Y, waterPID.Y);",
+                                "exit": ""
+                              },
+                              "transitions": [
+                                {
+                                  "condition": "iTS",
+                                  "target": "state10",
+                                  "label_width": 60,
+                                  "label_pos": 0.2524271844660194
+                                }
+                              ],
+                              "substates": [],
+                              "is_default": true
+                            },
+                            {
+                              "name": "state10",
+                              "composition": "OR",
+                              "actions": {
+                                "entry": "",
+                                "during": "orYheat:= 100;",
+                                "exit": ""
+                              },
+                              "transitions": [
+                                {
+                                  "condition": "NOT iTS",
+                                  "target": "state9",
+                                  "label_width": 72,
+                                  "label_pos": 0.1941747572815534
+                                }
+                              ],
+                              "substates": []
+                            }
+                          ]
+                        },
+                        {
+                          "name": "state11",
+                          "composition": "OR",
+                          "actions": {
+                            "entry": "",
+                            "during": "YMin:= SEL(irTheat >= SPwaterMin, YminBadCond, YminGoodCond);",
+                            "exit": ""
+                          },
+                          "transitions": [],
+                          "substates": []
+                        },
+                        {
+                          "name": "state28",
+                          "composition": "OR",
+                          "actions": {
+                            "entry": "",
+                            "during": "SPwaterTable(irTout, -28, 0, 35, 15);",
+                            "exit": ""
+                          },
+                          "transitions": [],
+                          "substates": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "stAlarms",
+              "composition": "AND",
+              "actions": {
+                "entry": "",
+                "during": "",
+                "exit": ""
+              },
+              "transitions": [],
+              "substates": [
+                {
+                  "name": "stW_Filter",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": [
+                    {
+                      "name": "state14",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "warnFilterP:= FALSE;",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "iPdsFilter",
+                          "target": "state15",
+                          "label_width": 86,
+                          "label_pos": 0.2537157012195122
+                        }
+                      ],
+                      "substates": [],
+                      "is_default": true
+                    },
+                    {
+                      "name": "state15",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "after(10)",
+                          "target": "state16",
+                          "label_width": 80,
+                          "label_pos": 0.7727272727272727
+                        },
+                        {
+                          "condition": "NOT iPdsFilter",
+                          "target": "state14",
+                          "label_width": 106,
+                          "label_pos": 0.5802469135802469
+                        }
+                      ],
+                      "substates": []
+                    },
+                    {
+                      "name": "state16",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "warnFilterP:= TRUE;",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "Reset",
+                          "target": "state14",
+                          "label_width": 60,
+                          "label_pos": 0.20718816067653276
+                        }
+                      ],
+                      "substates": []
+                    }
+                  ]
+                },
+                {
+                  "name": "stAL_PumpKM",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "fbALPumpKM(oPump, iPumpRun, 2, Reset); AL_PumpKM:= fbALPumpKM.alarm;",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": []
+                },
+                {
+                  "name": "stAL_PumpPower",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": [
+                    {
+                      "name": "state17",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "AL_PumpPower:= FALSE;",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "iPumpAlarmPower",
+                          "target": "state18",
+                          "label_pos": 0.36046511627906974
+                        }
+                      ],
+                      "substates": [],
+                      "is_default": true
+                    },
+                    {
+                      "name": "state18",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "AL_PumpPower:= TRUE;",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "Reset AND NOT iPumpAlarmPower",
+                          "target": "state17",
+                          "label_width": 128,
+                          "label_pos": 0.4069767441860465
+                        }
+                      ],
+                      "substates": []
+                    }
+                  ]
+                },
+                {
+                  "name": "stAL_TS",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": [
+                    {
+                      "name": "state19",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "AL_TS:= FALSE;",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "iTS",
+                          "target": "state20",
+                          "label_width": 60,
+                          "label_pos": 0.21170538149954535
+                        }
+                      ],
+                      "substates": [],
+                      "is_default": true
+                    },
+                    {
+                      "name": "state20",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "AL_TS:= TRUE;",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "Reset AND NOT iTS",
+                          "target": "state19",
+                          "label_width": 72,
+                          "label_pos": 0.29627180292634536
+                        }
+                      ],
+                      "substates": []
+                    }
+                  ]
+                },
+                {
+                  "name": "stW_FreezeWater",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "warnFreezeWater:= irTheat < SPwaterAlarm;",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": []
+                },
+                {
+                  "name": "stAL_FanKM",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "fbALFanKM(oFan, iFanRun, 5, Reset); AL_FanKM:= fbALFanKM.alarm;",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": []
+                },
+                {
+                  "name": "stAL_Fan",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": [
+                    {
+                      "name": "state21",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "AL_Fan:= FALSE;",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "iFanAlarm",
+                          "target": "state22",
+                          "label_width": 82,
+                          "label_pos": 0.29098147827592175
+                        }
+                      ],
+                      "substates": [],
+                      "is_default": true
+                    },
+                    {
+                      "name": "state22",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "AL_Fan:= TRUE;",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "Reset AND NOT iFanAlarm",
+                          "target": "state21",
+                          "label_width": 100,
+                          "label_pos": 0.337891639259131
+                        }
+                      ],
+                      "substates": []
+                    }
+                  ]
+                },
+                {
+                  "name": "stAL_FanPower",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": [
+                    {
+                      "name": "state23",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "AL_FanPower:= FALSE;",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "iFanAlarmPower",
+                          "target": "state24",
+                          "label_width": 108,
+                          "label_pos": 0.398989898989899
+                        }
+                      ],
+                      "substates": [],
+                      "is_default": true
+                    },
+                    {
+                      "name": "state24",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "AL_FanPower:= TRUE;",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "Reset AND NOT iFanAlarmPower",
+                          "target": "state23",
+                          "label_width": 194,
+                          "label_pos": 0.5057471264367817
+                        }
+                      ],
+                      "substates": []
+                    }
+                  ]
+                },
+                {
+                  "name": "stAL_FanPds",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "fbALPds(iFanRun, iFanPds, 60, Reset); AL_FanPds:= fbALPds.alarm;",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": []
+                },
+                {
+                  "name": "stAL_Preheat",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": [
+                    {
+                      "name": "state29",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "",
+                        "during": "AL_Preheat:= FALSE;",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "in(stPreheat)",
+                          "target": "state30",
+                          "label_width": 102,
+                          "label_pos": 0.2686591018059773
+                        }
+                      ],
+                      "substates": [],
+                      "is_default": true
+                    },
+                    {
+                      "name": "state30",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "",
+                        "during": "",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "NOT in(stPreheat)",
+                          "target": "state29",
+                          "label_width": 130,
+                          "label_pos": 0.5110869902310435
+                        },
+                        {
+                          "condition": "after( iPreheatMaxTime * 60)",
+                          "target": "state31",
+                          "label_pos": 0.8181818181818182,
+                          "label_width": 198
+                        }
+                      ],
+                      "substates": []
+                    },
+                    {
+                      "name": "state31",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "",
+                        "during": "AL_Preheat:= TRUE;",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "Reset",
+                          "target": "state29",
+                          "label_width": 60,
+                          "label_pos": 0.10211058941514337
+                        }
+                      ],
+                      "substates": []
+                    }
+                  ]
+                },
+                {
+                  "name": "stAL_TempSupply",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": [
+                    {
+                      "name": "state25",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "",
+                        "during": "AL_TempSupply:= FALSE;",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "irTsupply < irSPsupplyMin",
+                          "target": "state26",
+                          "label_width": 172,
+                          "label_pos": 0.4537418076512727
+                        }
+                      ],
+                      "substates": [],
+                      "is_default": true
+                    },
+                    {
+                      "name": "state26",
+                      "composition": "OR",
+                      "actions": {
+                        "entry": "",
+                        "during": "AL_TempSupply:= TRUE;",
+                        "exit": ""
+                      },
+                      "transitions": [
+                        {
+                          "condition": "Reset",
+                          "target": "state25",
+                          "label_width": 60,
+                          "label_pos": 0.1828244956257811
+                        }
+                      ],
+                      "substates": []
+                    }
+                  ]
+                },
+                {
+                  "name": "state27",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "AL_OrCommon:= AlarmFire OR AL_TS OR AL_FanKM OR AL_Fan OR AL_FanPower OR AL_FanPds OR AL_Preheat OR AL_TempSupply; oAlarmLamp:= warnFilterP OR AL_PumpKM OR AL_PumpPower OR warnFreezeWater OR AL_OrCommon; Alarm:= AL_OrCommon OR Winter AND (AL_PumpKM OR AL_PumpPower);",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": []
+                }
+              ]
+            }
+          ],
+          "transitions": []
+        },
+        "inputs": [
+          {
+            "name": "Start",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "Winter",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "Reset",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "AlarmFire",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iPdsFilter",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iPumpAuto",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iPumpRun",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iPumpAlarmPower",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iTS",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iFanPds",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iFanAuto",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iFanRun",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iFanAlarm",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iFanAlarmPower",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "irTout",
+            "type": "REAL",
+            "initial": 0,
+            "comment": "наружный воздух"
+          },
+          {
+            "name": "irTheat",
+            "type": "REAL",
+            "initial": 0,
+            "comment": "обратный теплоноситель"
+          },
+          {
+            "name": "irTsupply",
+            "type": "REAL",
+            "initial": 0,
+            "comment": "подача (в канале)"
+          },
+          {
+            "name": "irSPsupply",
+            "type": "REAL",
+            "initial": 20,
+            "comment": "уставка"
+          },
+          {
+            "name": "irSPsupplyMin",
+            "type": "REAL",
+            "initial": 15,
+            "comment": "заморозка по подаче"
+          },
+          {
+            "name": "iPreheatMaxTime",
+            "type": "INT",
+            "initial": 5,
+            "comment": "макс. время прогрева в минутах"
+          }
+        ],
+        "in_outs": [],
+        "outputs": [
+          {
+            "name": "oPump",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "насос"
+          },
+          {
+            "name": "oFan",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "вентилятор"
+          },
+          {
+            "name": "oAlarmLamp",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "лампа Авария"
+          },
+          {
+            "name": "orYheat",
+            "type": "REAL",
+            "initial": 0,
+            "comment": "клапан нагревателя"
+          },
+          {
+            "name": "orYcool",
+            "type": "REAL",
+            "initial": 0,
+            "comment": "клапан охладителя"
+          },
+          {
+            "name": "warnFilterP",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "загрязнение фильтра"
+          },
+          {
+            "name": "warnFreezeWater",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "заморозка по воде"
+          },
+          {
+            "name": "AL_PumpKM",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "насос. авария пуска"
+          },
+          {
+            "name": "AL_PumpPower",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "насос. авария питания"
+          },
+          {
+            "name": "AL_TS",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "заморозка по воздуху (термостат)"
+          },
+          {
+            "name": "AL_FanKM",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "авария пуска"
+          },
+          {
+            "name": "AL_Fan",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "приточка. авария"
+          },
+          {
+            "name": "AL_FanPower",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "приточка. авария питания"
+          },
+          {
+            "name": "AL_FanPds",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "обрыв ремня"
+          },
+          {
+            "name": "AL_Preheat",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "авария прогрева"
+          },
+          {
+            "name": "AL_TempSupply",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "заморозка по подаче"
+          }
+        ],
+        "locals": [
+          {
+            "name": "Alarm",
+            "type": "BOOL",
+            "initial": false,
+            "comment": "условие останова"
+          },
+          {
+            "name": "coolPID",
+            "type": "PID",
+            "comment": "охлаждение - подача (x <-> SP)"
+          },
+          {
+            "name": "waterPID",
+            "type": "PID",
+            "comment": "нагрев - вода"
+          },
+          {
+            "name": "heatPID",
+            "type": "PID",
+            "comment": "нагрев - подача"
+          },
+          {
+            "name": "YMin",
+            "type": "REAL",
+            "initial": 0,
+            "comment": "для heatPID"
+          },
+          {
+            "name": "fbALPumpKM",
+            "type": "FB_Alarm"
+          },
+          {
+            "name": "fbALFanKM",
+            "type": "FB_Alarm"
+          },
+          {
+            "name": "fbALPds",
+            "type": "FB_Alarm"
+          },
+          {
+            "name": "AL_OrCommon",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "SPwaterTable",
+            "type": "LIN_TRAFO"
+          }
+        ],
+        "layout": {
+          "FB_HeatCoolP": {
+            "x": 50,
+            "y": 50
+          },
+          "stMain": {
+            "x": 28,
+            "y": 15,
+            "w": 851
+          },
+          "stAlarms": {
+            "x": 1107,
+            "y": 16,
+            "w": 399
+          },
+          "stSummerStop": {
+            "x": 73,
+            "y": 169,
+            "w": 191
+          },
+          "stSummerCool": {
+            "x": 54,
+            "y": 729,
+            "w": 260
+          },
+          "stWinterStop": {
+            "x": 549,
+            "y": 51,
+            "w": 419
+          },
+          "stWinterHeat": {
+            "x": 480,
+            "y": 601,
+            "w": 539
+          },
+          "state1": {
+            "x": 74,
+            "y": 779,
+            "w": 206
+          },
+          "state2": {
+            "x": 74,
+            "y": 899,
+            "w": 205
+          },
+          "state3": {
+            "x": 560,
+            "y": 116,
+            "w": 127
+          },
+          "state4": {
+            "x": 706,
+            "y": 66,
+            "w": 143
+          },
+          "state5": {
+            "x": 726,
+            "y": 101,
+            "w": 203
+          },
+          "state6": {
+            "x": 756,
+            "y": 308
+          },
+          "stPreheat": {
+            "x": 582,
+            "y": 657,
+            "w": 359
+          },
+          "stHeating": {
+            "x": 506,
+            "y": 831,
+            "w": 505
+          },
+          "state7": {
+            "x": 526,
+            "y": 881,
+            "w": 129
+          },
+          "state8": {
+            "x": 697,
+            "y": 848,
+            "w": 309
+          },
+          "state9": {
+            "x": 713,
+            "y": 883,
+            "w": 270
+          },
+          "state10": {
+            "x": 793,
+            "y": 1114
+          },
+          "state11": {
+            "x": 519,
+            "y": 991,
+            "w": 161
+          },
+          "stW_Filter": {
+            "x": 1127,
+            "y": 66,
+            "w": 431
+          },
+          "state14": {
+            "x": 1138,
+            "y": 105,
+            "w": 127
+          },
+          "state15": {
+            "x": 1429,
+            "y": 107,
+            "w": 122
+          },
+          "state16": {
+            "x": 1399,
+            "y": 217
+          },
+          "stAL_PumpKM": {
+            "x": 1130,
+            "y": 325
+          },
+          "stAL_PumpPower": {
+            "x": 1132,
+            "y": 412,
+            "w": 482
+          },
+          "state17": {
+            "x": 1152,
+            "y": 462,
+            "w": 152
+          },
+          "state18": {
+            "x": 1480,
+            "y": 437,
+            "w": 154
+          },
+          "stAL_TS": {
+            "x": 1135,
+            "y": 587,
+            "w": 143
+          },
+          "state19": {
+            "x": 1155,
+            "y": 637
+          },
+          "state20": {
+            "x": 1471,
+            "y": 618,
+            "w": 123
+          },
+          "stW_FreezeWater": {
+            "x": 1138,
+            "y": 753
+          },
+          "stAL_FanKM": {
+            "x": 1141,
+            "y": 835
+          },
+          "stAL_Fan": {
+            "x": 1136,
+            "y": 916,
+            "w": 481
+          },
+          "state21": {
+            "x": 1156,
+            "y": 966
+          },
+          "state22": {
+            "x": 1471,
+            "y": 951
+          },
+          "stAL_FanPower": {
+            "x": 1136,
+            "y": 1073,
+            "w": 540
+          },
+          "state23": {
+            "x": 1157,
+            "y": 1108,
+            "w": 162
+          },
+          "state24": {
+            "x": 1531,
+            "y": 1083,
+            "w": 129
+          },
+          "stAL_FanPds": {
+            "x": 1133,
+            "y": 1209
+          },
+          "stAL_Preheat": {
+            "x": 1134,
+            "y": 1277,
+            "w": 547
+          },
+          "stAL_TempSupply": {
+            "x": 1129,
+            "y": 1506,
+            "w": 542
+          },
+          "state25": {
+            "x": 1145,
+            "y": 1545
+          },
+          "state26": {
+            "x": 1521,
+            "y": 1526,
+            "w": 134
+          },
+          "state27": {
+            "x": 1129,
+            "y": 1641,
+            "w": 546
+          },
+          "state28": {
+            "x": 519,
+            "y": 1111,
+            "w": 162
+          },
+          "state29": {
+            "x": 1153,
+            "y": 1310
+          },
+          "state30": {
+            "x": 1520,
+            "y": 1299,
+            "w": 107
+          },
+          "state31": {
+            "x": 1505,
+            "y": 1413
+          }
+        },
+        "table_col_widths": [
+          341,
+          162,
+          108,
+          82
+        ],
+        "varTableColWidths": [
+          134,
+          117,
+          null,
+          81,
+          220
+        ]
+      },
+      {
+        "name": "PID",
+        "kind": "functionblock",
+        "lang": "ST",
+        "stateflow_model": {
+          "name": "PID",
+          "composition": "OR",
+          "states": [
+            {
+              "name": "stMain",
+              "is_default": true,
+              "composition": "OR",
+              "actions": {
+                "entry": "",
+                "during": "// ST code here\n// 1. Ошибка\nERROR := SET_POINT - ACTUAL;\n\n// 2. Защита от деления на ноль\nTN_safe := SEL(TN = 0.0, TN, 0.01);\n\n// 3. Дифференциальная часть (P и D)\nD_part := KP * TV * (ERROR - last_ERROR) / 0.01;\nY_raw := KP * ERROR + I_part + D_part + Y_OFFSET;\nLIMITS_ACTIVE := (Y_raw > Y_MAX) OR (Y_raw < Y_MIN);\n\n// 4. Интеграл с Anti-windup\n// Интегрируем, только если мы не уперлись в предел, ИЛИ если ошибка тянет нас обратно\nIF NOT LIMITS_ACTIVE OR (Y_raw > Y_MAX AND ERROR < 0.0) OR (Y_raw < Y_MIN AND ERROR > 0.0) THEN\n    I_part := I_part + (KP / TN_safe) * ERROR * 0.01;\nEND_IF;\n\n// 5. Сброс (Reset)\nIF RESET THEN\n    I_part := 0.0;\nEND_IF;\n\nlast_ERROR := ERROR;\n\n// 6. Пересчет выхода после изменения интеграла\nY_raw := KP * ERROR + I_part + D_part + Y_OFFSET;\nLIMITS_ACTIVE := (Y_raw > Y_MAX) OR (Y_raw < Y_MIN);\n\n// 7. Ограничение и Ручной режим\nIF MANUAL THEN\n    Y := Y_MANUAL;\nELSE\n    Y := LIMIT(Y_MIN, Y_raw, Y_MAX);\nEND_IF;",
+                "exit": ""
+              },
+              "transitions": [],
+              "substates": []
+            }
+          ]
+        },
+        "inputs": [
+          {
+            "name": "ACTUAL",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "SET_POINT",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "KP",
+            "type": "REAL",
+            "initial": 1
+          },
+          {
+            "name": "TN",
+            "type": "REAL",
+            "initial": 1
+          },
+          {
+            "name": "TV",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "Y_MANUAL",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "Y_OFFSET",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "Y_MIN",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "Y_MAX",
+            "type": "REAL",
+            "initial": 100
+          },
+          {
+            "name": "MANUAL",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "RESET",
+            "type": "BOOL",
+            "initial": false
+          }
+        ],
+        "in_outs": [],
+        "outputs": [
+          {
+            "name": "Y",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "LIMITS_ACTIVE",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "OVERFLOW",
+            "type": "BOOL",
+            "initial": false
+          }
+        ],
+        "locals": [
+          {
+            "name": "I_part",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "D_part",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "last_ERROR",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "Y_raw",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "ERROR",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "TN_safe",
+            "type": "REAL",
+            "initial": 0
+          }
+        ],
+        "layout": {},
+        "table_col_widths": []
+      },
+      {
+        "in_outs": [],
+        "inputs": [
+          {
+            "initial": false,
+            "name": "signal",
+            "type": "BOOL"
+          },
+          {
+            "initial": false,
+            "name": "confirm",
+            "type": "BOOL"
+          },
+          {
+            "initial": 1,
+            "name": "delay",
+            "type": "REAL",
+            "comment": "сек. (>= 0.001)"
+          },
+          {
+            "initial": false,
+            "name": "reset",
+            "type": "BOOL"
+          }
+        ],
+        "kind": "functionblock",
+        "layout": {
+          "FB_Alarm": {
+            "x": 50,
+            "y": 50
+          },
+          "stAlarm": {
+            "x": 399,
+            "y": 303
+          },
+          "stDelay": {
+            "x": 423,
+            "y": 102
+          },
+          "stSignal": {
+            "x": 19,
+            "y": 91
+          }
+        },
+        "locals": [],
+        "name": "FB_Alarm",
+        "outputs": [
+          {
+            "initial": false,
+            "name": "alarm",
+            "type": "BOOL"
+          }
+        ],
+        "stateflow_model": {
+          "composition": "OR",
+          "name": "FB_Alarm",
+          "states": [
+            {
+              "actions": {
+                "during": "",
+                "entry": "alarm := false;",
+                "exit": ""
+              },
+              "composition": "OR",
+              "is_default": true,
+              "name": "stSignal",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "signal AND NOT confirm",
+                  "label_pos": 0.26254505335850975,
+                  "label_width": 100,
+                  "target": "stDelay"
+                }
+              ]
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "stDelay",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "confirm",
+                  "label_pos": 0.32858602483113103,
+                  "label_width": 76,
+                  "target": "stSignal"
+                },
+                {
+                  "condition": "after(delay)",
+                  "label_pos": 0.35802469135802467,
+                  "label_width": 98,
+                  "target": "stAlarm"
+                }
+              ]
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "alarm := true;",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "stAlarm",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "reset",
+                  "target": "stSignal",
+                  "label_width": 60,
+                  "label_pos": 0.10188162628545958
+                }
+              ]
+            }
+          ]
+        },
+        "table_col_widths": [
+          203
+        ],
+        "varTableColWidths": [
+          null,
+          null,
+          null,
+          83
+        ]
+      },
+      {
+        "name": "LIN_TRAFO",
+        "kind": "functionblock",
+        "lang": "ST",
+        "stateflow_model": {
+          "name": "LIN_TRAFO",
+          "composition": "OR",
+          "states": [
+            {
+              "name": "stMain",
+              "is_default": true,
+              "composition": "OR",
+              "actions": {
+                "entry": "",
+                "during": "// ST code here\ndenom := IN_MAX - IN_MIN;\nlow  := MIN(IN_MIN, IN_MAX);\nhigh := MAX(IN_MIN, IN_MAX);\n\n// Добавляем denom = 0.0 в условие ошибки\nERROR := (IN < low) OR (IN > high) OR (denom = 0.0);\n\nIF denom = 0.0 THEN\n    OUT := 0.0;\nELSE\n    OUT := OUT_MIN + ((IN - IN_MIN) * (OUT_MAX - OUT_MIN)) / denom;\nEND_IF;",
+                "exit": ""
+              },
+              "transitions": [],
+              "substates": []
+            }
+          ]
+        },
+        "inputs": [
+          {
+            "name": "IN",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "IN_MIN",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "IN_MAX",
+            "type": "REAL",
+            "initial": 1
+          },
+          {
+            "name": "OUT_MIN",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "OUT_MAX",
+            "type": "REAL",
+            "initial": 1
+          }
+        ],
+        "in_outs": [],
+        "outputs": [
+          {
+            "name": "OUT",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "ERROR",
+            "type": "BOOL",
+            "initial": false
+          }
+        ],
+        "locals": [
+          {
+            "name": "denom",
+            "type": "REAL",
+            "initial": 1
+          },
+          {
+            "name": "low",
+            "type": "REAL",
+            "initial": 1
+          },
+          {
+            "name": "high",
+            "type": "REAL",
+            "initial": 1
+          }
+        ],
+        "layout": {},
+        "table_col_widths": [],
+        "varTableColWidths": [
+          null,
+          null,
+          null,
+          91
+        ]
+      },
+      {
+        "name": "PRG_P1",
+        "kind": "program",
+        "lang": "Stateflow",
+        "stateflow_model": {
+          "name": "PRG_P1",
+          "composition": "AND",
+          "states": [
+            {
+              "name": "state1",
+              "composition": "OR",
+              "actions": {
+                "entry": "",
+                "during": "P1(Start := StartP1, Winter:= iWinter, Reset := iReset, AlarmFire := iAlarmFire, iPdsFilter := diPdsFilterP1, iPumpRun := diRunPumpP1, iPumpAlarmPower := diAlarmPowerPumpP1, iTS := diTsP1, iFanPds := diPdsP1, iFanRun := diRunP1, iFanAlarm := diAlarmP1, iFanAlarmPower := diAlarmPowerP1, irTout := rTout, irTheat := rTheatP1, irTsupply := rTsupplyP1, irSPsupply := SPsupplyP1, irSPsupplyMin := SPsupplyMinP1, iPreheatMaxTime := PreheatMaxTimeP1); AL_KMP1 := P1.AL_FanKM;",
+                "exit": ""
+              },
+              "transitions": [],
+              "substates": []
+            },
+            {
+              "name": "state2",
+              "composition": "OR",
+              "actions": {
+                "entry": "",
+                "during": "",
+                "exit": ""
+              },
+              "transitions": [],
+              "substates": []
+            }
+          ]
+        },
+        "inputs": [
+          {
+            "name": "iReset",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iAlarmFire",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "iWinter",
+            "type": "BOOL",
+            "initial": false
+          }
+        ],
+        "in_outs": [],
+        "outputs": [],
+        "locals": [
+          {
+            "name": "P1",
+            "type": "FB_HeatCoolP"
+          }
+        ],
+        "layout": {
+          "PRG_P1": {
+            "x": 50,
+            "y": 50
+          },
+          "state1": {
+            "x": 70,
+            "y": 100,
+            "w": 335
+          },
+          "state2": {
+            "x": 432,
+            "y": 96
+          }
+        },
+        "table_col_widths": [
+          439
+        ],
+        "varTableColWidths": [
+          107,
+          119,
+          null,
+          90
+        ]
+      }
+    ],
+    "globalVarTableColWidths": [
+      164,
+      null,
+      null,
+      92,
+      273
+    ]
+  }
+}

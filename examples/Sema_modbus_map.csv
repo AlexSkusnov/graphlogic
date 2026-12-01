@@ -1,0 +1,16 @@
+Area,Name,Address,Type,Words
+Coil,q5_Alarm,0,BOOL,1
+Coil,q4_iGreen,1,BOOL,1
+Coil,q3_iRed,2,BOOL,1
+Coil,q2_oGreen,3,BOOL,1
+Coil,q1_oRed,4,BOOL,1
+Coil,outRequest,5,BOOL,1
+DiscreteInput,s1_oLoop1,0,BOOL,1
+DiscreteInput,s2_oLoop2,1,BOOL,1
+DiscreteInput,s3_oAlarm,2,BOOL,1
+DiscreteInput,s4_iLoop1,3,BOOL,1
+DiscreteInput,s5_iLoop2,4,BOOL,1
+DiscreteInput,s6_iAlarm,5,BOOL,1
+DiscreteInput,s7_oLoading,6,BOOL,1
+DiscreteInput,s8_oLoadingAlarm,7,BOOL,1
+DiscreteInput,s12_Auto,8,BOOL,1

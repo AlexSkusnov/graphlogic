@@ -1,0 +1,672 @@
+{
+  "project": {
+    "global_variables": [
+      {
+        "name": "StartV1_1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "StopV1_1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "ResetV1_1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "doV1_1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "AlarmKMV1_1",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "diRunV1_1",
+        "type": "BOOL",
+        "initial": false,
+        "io_kind": "DI"
+      },
+      {
+        "name": "diPdsV1_1",
+        "type": "BOOL",
+        "initial": false,
+        "io_kind": "DI"
+      },
+      {
+        "name": "AlarmPdsV1_1",
+        "type": "BOOL",
+        "initial": false
+      }
+    ],
+    "io_nodes": [],
+    "name": "Vent",
+    "pous": [
+      {
+        "in_outs": [],
+        "inputs": [],
+        "kind": "program",
+        "layout": {
+          "PLC_PRG": {
+            "x": 50,
+            "y": 50
+          },
+          "state1": {
+            "x": 70,
+            "y": 100
+          },
+          "state2": {
+            "x": 77,
+            "y": 266
+          }
+        },
+        "locals": [
+          {
+            "name": "V1_1",
+            "type": "FB_Exhaust"
+          },
+          {
+            "name": "V1_2",
+            "type": "FB_Exhaust"
+          }
+        ],
+        "name": "PLC_PRG",
+        "outputs": [],
+        "stateflow_model": {
+          "composition": "AND",
+          "name": "PLC_PRG",
+          "states": [
+            {
+              "actions": {
+                "during": "V1_1(Start:= StartV1_1, Reset:= ResetV1_1, diExhRun:= diRunV1_1, diExhPds:= diPdsV1_1); doV1_1:= V1_1.doExhaust; AlarmKMV1_1:= V1_1.AlarmKM; AlarmPdsV1_1:= V1_1.AlarmPds;",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "state1",
+              "substates": [],
+              "transitions": []
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "state2",
+              "substates": [],
+              "transitions": []
+            }
+          ]
+        },
+        "table_col_widths": []
+      },
+      {
+        "in_outs": [
+          {
+            "name": "dSP",
+            "type": "INT"
+          }
+        ],
+        "inputs": [
+          {
+            "initial": false,
+            "name": "bUp",
+            "type": "BOOL"
+          },
+          {
+            "initial": false,
+            "name": "bDown",
+            "type": "BOOL"
+          },
+          {
+            "initial": 0,
+            "name": "dLow",
+            "type": "INT"
+          },
+          {
+            "initial": 100,
+            "name": "dHigh",
+            "type": "INT"
+          }
+        ],
+        "kind": "functionblock",
+        "layout": {
+          "FB_ChangeSP": {
+            "x": 50,
+            "y": 50
+          },
+          "stDown": {
+            "w": 326,
+            "x": 397,
+            "y": 272
+          },
+          "stGenDown": {
+            "w": 137,
+            "x": 419,
+            "y": 494
+          },
+          "stGenUp": {
+            "w": 140,
+            "x": 57,
+            "y": 493
+          },
+          "stInit": {
+            "w": 562,
+            "x": 119,
+            "y": 83
+          },
+          "stLimitH": {
+            "w": 141,
+            "x": 55,
+            "y": 322
+          },
+          "stLimitL": {
+            "w": 141,
+            "x": 418,
+            "y": 318
+          },
+          "stUp": {
+            "w": 332,
+            "x": 35,
+            "y": 272
+          }
+        },
+        "locals": [],
+        "name": "FB_ChangeSP",
+        "outputs": [],
+        "stateflow_model": {
+          "composition": "OR",
+          "name": "FB_ChangeSP",
+          "states": [
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "is_default": true,
+              "name": "stInit",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "bUp",
+                  "label_pos": 0.34615384615384615,
+                  "label_width": 60,
+                  "target": "stUp"
+                },
+                {
+                  "condition": "bDown",
+                  "label_pos": 0.45384615384615384,
+                  "label_width": 60,
+                  "target": "stDown"
+                }
+              ]
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "stUp",
+              "substates": [
+                {
+                  "actions": {
+                    "during": "",
+                    "entry": "",
+                    "exit": ""
+                  },
+                  "composition": "OR",
+                  "is_default": true,
+                  "name": "stLimitH",
+                  "substates": [],
+                  "transitions": [
+                    {
+                      "condition": "dSP < dHigh",
+                      "label_pos": 0.28703703703703703,
+                      "label_width": 88,
+                      "target": "stGenUp"
+                    }
+                  ]
+                },
+                {
+                  "actions": {
+                    "during": "",
+                    "entry": "dSP := dSP + 1;",
+                    "exit": ""
+                  },
+                  "composition": "OR",
+                  "name": "stGenUp",
+                  "substates": [],
+                  "transitions": [
+                    {
+                      "condition": "dSP >= dHigh",
+                      "label_pos": 0.32558139534883723,
+                      "label_width": 92,
+                      "target": "stLimitH"
+                    },
+                    {
+                      "condition": "after(0.333)",
+                      "label_pos": 0.2833333333333333,
+                      "label_width": 102,
+                      "target": "stGenUp"
+                    }
+                  ]
+                }
+              ],
+              "transitions": [
+                {
+                  "condition": "NOT bUp",
+                  "label_pos": 0.23255813953488372,
+                  "label_width": 74,
+                  "target": "stInit"
+                }
+              ]
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "stDown",
+              "substates": [
+                {
+                  "actions": {
+                    "during": "",
+                    "entry": "",
+                    "exit": ""
+                  },
+                  "composition": "OR",
+                  "is_default": true,
+                  "name": "stLimitL",
+                  "substates": [],
+                  "transitions": [
+                    {
+                      "condition": "dSP > dLow",
+                      "label_pos": 0.21641791044776118,
+                      "label_width": 84,
+                      "target": "stGenDown"
+                    }
+                  ]
+                },
+                {
+                  "actions": {
+                    "during": "",
+                    "entry": "dSP := dSP - 1;",
+                    "exit": ""
+                  },
+                  "composition": "OR",
+                  "name": "stGenDown",
+                  "substates": [],
+                  "transitions": [
+                    {
+                      "condition": "dSP <= dLow",
+                      "label_pos": 0.31343283582089554,
+                      "label_width": 92,
+                      "target": "stLimitL"
+                    },
+                    {
+                      "condition": "after(0.333",
+                      "label_pos": 0.23333333333333334,
+                      "label_width": 92,
+                      "target": "stGenDown"
+                    }
+                  ]
+                }
+              ],
+              "transitions": [
+                {
+                  "condition": "NOT bDown",
+                  "label_pos": 0.19230769230769232,
+                  "label_width": 76,
+                  "target": "stInit"
+                }
+              ]
+            }
+          ]
+        },
+        "table_col_widths": [
+          148,
+          115,
+          112
+        ]
+      },
+      {
+        "in_outs": [],
+        "inputs": [
+          {
+            "initial": false,
+            "name": "signal",
+            "type": "BOOL"
+          },
+          {
+            "initial": false,
+            "name": "confirm",
+            "type": "BOOL"
+          },
+          {
+            "initial": 1,
+            "name": "delay",
+            "type": "REAL"
+          },
+          {
+            "initial": false,
+            "name": "reset",
+            "type": "BOOL"
+          }
+        ],
+        "kind": "functionblock",
+        "layout": {
+          "FB_Alarm": {
+            "x": 50,
+            "y": 50
+          },
+          "stAlarm": {
+            "x": 399,
+            "y": 303
+          },
+          "stDelay": {
+            "x": 423,
+            "y": 102
+          },
+          "stSignal": {
+            "x": 19,
+            "y": 91
+          }
+        },
+        "locals": [],
+        "name": "FB_Alarm",
+        "outputs": [
+          {
+            "initial": false,
+            "name": "alarm",
+            "type": "BOOL"
+          }
+        ],
+        "stateflow_model": {
+          "composition": "OR",
+          "name": "FB_Alarm",
+          "states": [
+            {
+              "actions": {
+                "during": "",
+                "entry": "alarm := false;",
+                "exit": ""
+              },
+              "composition": "OR",
+              "is_default": true,
+              "name": "stSignal",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "signal AND NOT confirm",
+                  "label_pos": 0.26254505335850975,
+                  "label_width": 100,
+                  "target": "stDelay"
+                }
+              ]
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "stDelay",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "confirm",
+                  "label_pos": 0.32858602483113103,
+                  "label_width": 76,
+                  "target": "stSignal"
+                },
+                {
+                  "condition": "after(delay)",
+                  "label_pos": 0.35802469135802467,
+                  "label_width": 98,
+                  "target": "stAlarm"
+                }
+              ]
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "alarm := true;",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "stAlarm",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "reset",
+                  "target": "stSignal",
+                  "label_width": 60,
+                  "label_pos": 0.13244611417109745
+                }
+              ]
+            }
+          ]
+        },
+        "table_col_widths": [
+          203
+        ]
+      },
+      {
+        "name": "FB_Exhaust",
+        "kind": "functionblock",
+        "stateflow_model": {
+          "name": "FB_Exhaust",
+          "composition": "AND",
+          "states": [
+            {
+              "name": "stLogic",
+              "composition": "OR",
+              "actions": {
+                "entry": "",
+                "during": "",
+                "exit": ""
+              },
+              "transitions": [],
+              "substates": [
+                {
+                  "name": "stStop",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "doExhaust := FALSE;",
+                    "exit": ""
+                  },
+                  "transitions": [
+                    {
+                      "condition": "Start AND NOT OrAlarms",
+                      "target": "stStart",
+                      "label_width": 96,
+                      "label_pos": 0.2191780821917808
+                    }
+                  ],
+                  "substates": [],
+                  "is_default": true
+                },
+                {
+                  "name": "stStart",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "doExhaust := TRUE;",
+                    "exit": ""
+                  },
+                  "transitions": [
+                    {
+                      "condition": "NOT Start OR OrAlarms",
+                      "target": "stStop",
+                      "label_width": 90,
+                      "label_pos": 0.273972602739726
+                    }
+                  ],
+                  "substates": []
+                }
+              ]
+            },
+            {
+              "name": "stAlarms",
+              "composition": "AND",
+              "actions": {
+                "entry": "",
+                "during": "",
+                "exit": ""
+              },
+              "transitions": [],
+              "substates": [
+                {
+                  "name": "stAKM",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "Alarm1(doExhaust, diExhRun, 2, Reset); AlarmKM:= Alarm1.alarm;",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": []
+                },
+                {
+                  "name": "stAPds",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "Alarm2(diExhRun, diExhPds, 60, Reset); AlarmPds:= Alarm2.alarm;",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": []
+                },
+                {
+                  "name": "stAOr",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "OrAlarms:= AlarmKM OR AlarmPds;",
+                    "exit": ""
+                  },
+                  "transitions": [],
+                  "substates": []
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": [
+          {
+            "name": "Start",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "Reset",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "diExhRun",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "diExhPds",
+            "type": "BOOL",
+            "initial": false
+          }
+        ],
+        "in_outs": [],
+        "outputs": [
+          {
+            "name": "doExhaust",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "AlarmKM",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "AlarmPds",
+            "type": "BOOL",
+            "initial": false
+          }
+        ],
+        "locals": [
+          {
+            "name": "OrAlarms",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "Alarm1",
+            "type": "FB_Alarm"
+          },
+          {
+            "name": "Alarm2",
+            "type": "FB_Alarm"
+          }
+        ],
+        "layout": {
+          "FB_Exhaust": {
+            "x": 50,
+            "y": 50
+          },
+          "stLogic": {
+            "x": 70,
+            "y": 100,
+            "w": 215
+          },
+          "stAlarms": {
+            "x": 339,
+            "y": 98
+          },
+          "stStop": {
+            "x": 90,
+            "y": 150,
+            "w": 180
+          },
+          "stStart": {
+            "x": 92,
+            "y": 340,
+            "w": 180
+          },
+          "stAKM": {
+            "x": 359,
+            "y": 148,
+            "w": 226
+          },
+          "stAOr": {
+            "x": 359,
+            "y": 395
+          },
+          "stAPds": {
+            "x": 360,
+            "y": 247,
+            "w": 222
+          }
+        },
+        "table_col_widths": [
+          0,
+          164
+        ]
+      }
+    ]
+  }
+}
