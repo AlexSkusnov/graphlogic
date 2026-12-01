@@ -9,7 +9,7 @@
 **Граф состояний (Stateflow / plc-graphlogic):**
 ![Граф состояний](examples/Sema/Sema.png)
 
-**Непрерывный функциональный план (CFC):**
+**Непрерывная функциональная схема (CFC):**
 ![CFC](examples/Sema/SemaCFC.png)
 
 ## Содержание проекта
