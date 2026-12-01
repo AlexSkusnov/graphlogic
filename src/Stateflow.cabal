@@ -1,0 +1,66 @@
+cabal-version:      3.0
+name:               Stateflow
+version:            0.1.0.0
+build-type:         Simple
+
+common shared
+    default-language: Haskell2010
+    build-depends:    base
+                    , directory
+                    , aeson
+                    , text
+                    , bytestring
+                    , containers
+                    , scientific
+                    , megaparsec
+                    , parser-combinators
+                    , time
+
+library
+    import:           shared
+    hs-source-dirs:   app
+    exposed-modules:  Types
+                    , JsonIO
+                    , Runtime.Engine
+                    , Runtime.Compiled
+                    , Runtime.SocketServer
+                    , ST.Types
+                    , ST.Parser
+                    , ST.Eval
+                    , ST.Validate
+                    , Modbus.Map
+                    , Modbus.Server
+                    , Modbus.Client
+    build-depends:    stm
+                    , wai
+                    , warp
+                    , wai-websockets
+                    , websockets
+                    , http-types
+                    , network
+
+executable Stateflow
+    import:           shared
+    main-is:          Main.hs
+    hs-source-dirs:   app
+    ghc-options:      -Wno-missing-home-modules -threaded -rtsopts
+    other-modules:    HtmlOut
+                    , Web.Server
+    build-depends:    Stateflow
+                    , filepath
+                    , scotty
+                    , http-types
+                    , stm
+                    , wai
+                    , warp
+                    , wai-websockets
+                    , websockets
+
+executable plc-runtime
+    import:           shared
+    main-is:          PlcMain.hs
+    hs-source-dirs:   app-runtime
+    ghc-options:      -Wno-missing-home-modules -threaded -rtsopts
+    build-depends:    Stateflow
+                    , network
+                    , stm
