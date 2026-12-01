@@ -1,0 +1,91 @@
+{
+  "in_outs": [],
+  "inputs": [
+    {
+      "initial": 1,
+      "name": "TIMELOW",
+      "type": "REAL"
+    },
+    {
+      "initial": 1,
+      "name": "TIMEHIGH",
+      "type": "REAL"
+    }
+  ],
+  "kind": "functionblock",
+  "layout": {
+    "BLINK": {
+      "x": 50,
+      "y": 50
+    },
+    "stHigh": {
+      "x": 70,
+      "y": 100
+    },
+    "stLow": {
+      "x": 91,
+      "y": 342
+    },
+    "state1": {
+      "x": 70,
+      "y": 100
+    },
+    "state2": {
+      "x": 70,
+      "y": 220
+    }
+  },
+  "locals": [],
+  "name": "BLINK",
+  "outputs": [
+    {
+      "initial": false,
+      "name": "OUT",
+      "type": "BOOL"
+    }
+  ],
+  "stateflow_model": {
+    "composition": "OR",
+    "name": "BLINK",
+    "states": [
+      {
+        "actions": {
+          "during": "",
+          "entry": "out := true;",
+          "exit": "out := false;"
+        },
+        "composition": "OR",
+        "is_default": true,
+        "name": "stHigh",
+        "substates": [],
+        "transitions": [
+          {
+            "condition": "after(TIMEHIGH)",
+            "label_pos": 0.24539877300613497,
+            "label_width": 114,
+            "target": "stLow"
+          }
+        ]
+      },
+      {
+        "actions": {
+          "during": "",
+          "entry": "",
+          "exit": ""
+        },
+        "composition": "OR",
+        "name": "stLow",
+        "substates": [],
+        "transitions": [
+          {
+            "condition": "after(TIMELOW)",
+            "label_pos": 0.22972972972972974,
+            "label_width": 104,
+            "target": "stHigh"
+          }
+        ]
+      }
+    ]
+  },
+  "table_col_widths": []
+}
