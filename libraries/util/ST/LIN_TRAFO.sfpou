@@ -1,0 +1,88 @@
+{
+  "name": "LIN_TRAFO",
+  "kind": "functionblock",
+  "lang": "ST",
+  "stateflow_model": {
+    "name": "LIN_TRAFO",
+    "composition": "OR",
+    "states": [
+      {
+        "name": "stMain",
+        "is_default": true,
+        "composition": "OR",
+        "actions": {
+          "entry": "",
+          "during": "// ST code here\ndenom := IN_MAX - IN_MIN;\nlow  := MIN(IN_MIN, IN_MAX);\nhigh := MAX(IN_MIN, IN_MAX);\n\n// Добавляем denom = 0.0 в условие ошибки\nERROR := (IN < low) OR (IN > high) OR (denom = 0.0);\n\nIF denom = 0.0 THEN\n    OUT := 0.0;\nELSE\n    OUT := OUT_MIN + ((IN - IN_MIN) * (OUT_MAX - OUT_MIN)) / denom;\nEND_IF;",
+          "exit": ""
+        },
+        "transitions": [],
+        "substates": []
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "IN",
+      "type": "REAL",
+      "initial": 0
+    },
+    {
+      "name": "IN_MIN",
+      "type": "REAL",
+      "initial": 0
+    },
+    {
+      "name": "IN_MAX",
+      "type": "REAL",
+      "initial": 1
+    },
+    {
+      "name": "OUT_MIN",
+      "type": "REAL",
+      "initial": 0
+    },
+    {
+      "name": "OUT_MAX",
+      "type": "REAL",
+      "initial": 1
+    }
+  ],
+  "in_outs": [],
+  "outputs": [
+    {
+      "name": "OUT",
+      "type": "REAL",
+      "initial": 0
+    },
+    {
+      "name": "ERROR",
+      "type": "BOOL",
+      "initial": false
+    }
+  ],
+  "locals": [
+    {
+      "name": "denom",
+      "type": "REAL",
+      "initial": 1
+    },
+    {
+      "name": "low",
+      "type": "REAL",
+      "initial": 1
+    },
+    {
+      "name": "high",
+      "type": "REAL",
+      "initial": 1
+    }
+  ],
+  "layout": {},
+  "table_col_widths": [],
+  "varTableColWidths": [
+    null,
+    null,
+    null,
+    91
+  ]
+}
