@@ -1,0 +1,420 @@
+{
+  "project": {
+    "global_variables": [],
+    "name": "Vent",
+    "pous": [
+      {
+        "inputs": [],
+        "kind": "program",
+        "layout": {
+          "PLC_PRG": {
+            "x": 50,
+            "y": 50
+          },
+          "state1": {
+            "x": 70,
+            "y": 100
+          },
+          "state2": {
+            "x": 97,
+            "y": 310
+          }
+        },
+        "locals": [
+          {
+            "initial": false,
+            "name": "blink1",
+            "type": "BLINK"
+          },
+          {
+            "initial": false,
+            "name": "blink2",
+            "type": "BLINK"
+          },
+          {
+            "initial": false,
+            "name": "Q1",
+            "type": "BOOL"
+          },
+          {
+            "initial": false,
+            "name": "Q2",
+            "type": "BOOL"
+          }
+        ],
+        "name": "PLC_PRG",
+        "outputs": [],
+        "stateflow_model": {
+          "composition": "OR",
+          "name": "PLC_PRG",
+          "states": [
+            {
+              "actions": {
+                "during": "blink1(TIMELOW := 0.5, TIMEHIGH := 0.5);\nQ1 := blink1.OUT;",
+                "entry": "",
+                "exit": "Q1 := false;"
+              },
+              "composition": "OR",
+              "is_default": true,
+              "name": "state1",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "after(10)",
+                  "label_pos": 0.28378378378378377,
+                  "label_width": 74,
+                  "target": "state2"
+                }
+              ]
+            },
+            {
+              "actions": {
+                "during": "blink2(TIMELOW := 2.0, TIMEHIGH := 2.0);\nQ2 := blink2.OUT;",
+                "entry": "",
+                "exit": "Q2 := false;"
+              },
+              "composition": "OR",
+              "is_default": false,
+              "name": "state2",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "after(10)",
+                  "label_pos": 0.21621621621621623,
+                  "label_width": 82,
+                  "target": "state1"
+                }
+              ]
+            }
+          ]
+        },
+        "in_outs": []
+      },
+      {
+        "inputs": [
+          {
+            "initial": 1,
+            "name": "TIMELOW",
+            "type": "REAL"
+          },
+          {
+            "initial": 1,
+            "name": "TIMEHIGH",
+            "type": "REAL"
+          }
+        ],
+        "kind": "functionblock",
+        "layout": {
+          "BLINK": {
+            "x": 50,
+            "y": 50
+          },
+          "stHigh": {
+            "x": 70,
+            "y": 100
+          },
+          "stLow": {
+            "x": 97,
+            "y": 273
+          },
+          "state1": {
+            "x": 70,
+            "y": 100
+          },
+          "state2": {
+            "x": 70,
+            "y": 220
+          }
+        },
+        "locals": [],
+        "name": "BLINK",
+        "outputs": [
+          {
+            "initial": false,
+            "name": "OUT",
+            "type": "BOOL"
+          }
+        ],
+        "stateflow_model": {
+          "composition": "OR",
+          "name": "BLINK",
+          "states": [
+            {
+              "actions": {
+                "during": "",
+                "entry": "out := true;",
+                "exit": "out := false;"
+              },
+              "composition": "OR",
+              "is_default": true,
+              "name": "stHigh",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "after(TIMEHIGH)",
+                  "label_pos": 0.33783783783783783,
+                  "label_width": 114,
+                  "target": "stLow"
+                }
+              ]
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "stLow",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "after(TIMELOW)",
+                  "label_pos": 0.22972972972972974,
+                  "label_width": 104,
+                  "target": "stHigh"
+                }
+              ]
+            }
+          ]
+        },
+        "in_outs": []
+      },
+      {
+        "name": "FB_ChangeSP",
+        "kind": "functionblock",
+        "stateflow_model": {
+          "name": "FB_ChangeSP",
+          "composition": "OR",
+          "states": [
+            {
+              "name": "stInit",
+              "is_default": true,
+              "composition": "OR",
+              "actions": {
+                "entry": "",
+                "during": "",
+                "exit": ""
+              },
+              "transitions": [
+                {
+                  "condition": "bUp",
+                  "target": "stUp",
+                  "label_width": 60,
+                  "label_pos": 0.34615384615384615
+                },
+                {
+                  "condition": "bDown",
+                  "target": "stDown",
+                  "label_width": 60,
+                  "label_pos": 0.45384615384615384
+                }
+              ],
+              "substates": []
+            },
+            {
+              "name": "stUp",
+              "composition": "OR",
+              "actions": {
+                "entry": "",
+                "during": "",
+                "exit": ""
+              },
+              "transitions": [
+                {
+                  "condition": "NOT bUp",
+                  "target": "stInit",
+                  "label_width": 74,
+                  "label_pos": 0.23255813953488372
+                }
+              ],
+              "substates": [
+                {
+                  "name": "stLimitH",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [
+                    {
+                      "condition": "dSP < dHigh",
+                      "target": "stGenUp",
+                      "label_width": 88,
+                      "label_pos": 0.28703703703703703
+                    }
+                  ],
+                  "substates": [],
+                  "is_default": true
+                },
+                {
+                  "name": "stGenUp",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "dSP := dSP + 1;",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [
+                    {
+                      "condition": "dSP >= dHigh",
+                      "target": "stLimitH",
+                      "label_width": 92,
+                      "label_pos": 0.32558139534883723
+                    },
+                    {
+                      "condition": "after(0.333)",
+                      "target": "stGenUp",
+                      "label_width": 102
+                    }
+                  ],
+                  "substates": []
+                }
+              ]
+            },
+            {
+              "name": "stDown",
+              "composition": "OR",
+              "actions": {
+                "entry": "",
+                "during": "",
+                "exit": ""
+              },
+              "transitions": [
+                {
+                  "condition": "NOT bDown",
+                  "target": "stInit",
+                  "label_pos": 0.19230769230769232,
+                  "label_width": 76
+                }
+              ],
+              "substates": [
+                {
+                  "name": "stLimitL",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [
+                    {
+                      "condition": "dSP > dLow",
+                      "target": "stGenDown",
+                      "label_width": 84,
+                      "label_pos": 0.1865671641791045
+                    }
+                  ],
+                  "substates": [],
+                  "is_default": true
+                },
+                {
+                  "name": "stGenDown",
+                  "composition": "OR",
+                  "actions": {
+                    "entry": "dSP := dSP - 1;",
+                    "during": "",
+                    "exit": ""
+                  },
+                  "transitions": [
+                    {
+                      "condition": "dSP <= dLow",
+                      "target": "stLimitL",
+                      "label_width": 92,
+                      "label_pos": 0.1865671641791045
+                    },
+                    {
+                      "condition": "after(0.333",
+                      "target": "stGenDown",
+                      "label_width": 92
+                    }
+                  ],
+                  "substates": []
+                }
+              ]
+            }
+          ],
+          "transitions": []
+        },
+        "inputs": [
+          {
+            "name": "bUp",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "bDown",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "dLow",
+            "type": "INT",
+            "initial": 0
+          },
+          {
+            "name": "dHigh",
+            "type": "INT",
+            "initial": 100
+          }
+        ],
+        "in_outs": [
+          {
+            "name": "dSP",
+            "type": "INT"
+          }
+        ],
+        "outputs": [],
+        "locals": [],
+        "layout": {
+          "FB_ChangeSP": {
+            "x": 50,
+            "y": 50
+          },
+          "stInit": {
+            "x": 70,
+            "y": 100,
+            "w": 562
+          },
+          "stUp": {
+            "x": 66,
+            "y": 271,
+            "w": 296
+          },
+          "stGenUp": {
+            "x": 88,
+            "y": 492,
+            "w": 140
+          },
+          "stLimitH": {
+            "x": 86,
+            "y": 321,
+            "w": 141
+          },
+          "stDown": {
+            "x": 400,
+            "y": 272,
+            "w": 304
+          },
+          "stLimitL": {
+            "x": 421,
+            "y": 318,
+            "w": 141
+          },
+          "stGenDown": {
+            "x": 424,
+            "y": 498,
+            "w": 132
+          }
+        },
+        "table_col_widths": [
+          148,
+          115,
+          112
+        ]
+      }
+    ],
+    "io_nodes": []
+  }
+}

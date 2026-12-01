@@ -1,0 +1,62 @@
+{
+  "project": {
+    "global_variables": [],
+    "io_nodes": [],
+    "name": "O'Brien",
+    "pous": [
+      {
+        "in_outs": [],
+        "inputs": [],
+        "kind": "program",
+        "locals": [],
+        "name": "PLC_PRG",
+        "outputs": [],
+        "stateflow_model": {
+          "composition": "OR",
+          "name": "PLC_PRG",
+          "states": [
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "is_default": true,
+              "name": "state1",
+              "substates": [],
+              "transitions": []
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "is_default": false,
+              "name": "state2",
+              "substates": [],
+              "transitions": []
+            }
+          ]
+        },
+        "table_col_widths": [],
+        "layout": {
+          "PLC_PRG": {
+            "x": 50,
+            "y": 50
+          },
+          "state1": {
+            "x": 70,
+            "y": 100
+          },
+          "state2": {
+            "x": 70,
+            "y": 220
+          }
+        }
+      }
+    ]
+  }
+}

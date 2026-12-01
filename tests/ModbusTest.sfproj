@@ -1,0 +1,101 @@
+{
+  "project": {
+    "global_variables": [],
+    "io_nodes": [
+      {
+        "name": "NewNode",
+        "ip": "127.0.0.1",
+        "port": 502,
+        "devices": [
+          {
+            "name": "Device_1",
+            "slave_id": 1,
+            "children": [
+              {
+                "kind": "folder",
+                "name": "HReg",
+                "children": [
+                  {
+                    "kind": "tag",
+                    "name": "TagA",
+                    "var_type": "INT",
+                    "access": "RW",
+                    "region": "HoldingReg",
+                    "address": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "poll_interval_ms": 100
+      }
+    ],
+    "name": "ModbusTest",
+    "pous": [
+      {
+        "inputs": [],
+        "kind": "program",
+        "locals": [
+          {
+            "name": "TagA",
+            "type": "INT",
+            "initial": 1
+          }
+        ],
+        "name": "PLC_PRG",
+        "outputs": [],
+        "stateflow_model": {
+          "composition": "OR",
+          "name": "PLC_PRG",
+          "states": [
+            {
+              "actions": {
+                "during": "",
+                "entry": "TagA := TagA + 1;",
+                "exit": ""
+              },
+              "composition": "OR",
+              "is_default": true,
+              "name": "state1",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "after(2)",
+                  "target": "state1",
+                  "label_width": 76
+                }
+              ]
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "is_default": false,
+              "name": "state2",
+              "substates": [],
+              "transitions": []
+            }
+          ]
+        },
+        "layout": {
+          "PLC_PRG": {
+            "x": 50,
+            "y": 50
+          },
+          "state1": {
+            "x": 70,
+            "y": 100
+          },
+          "state2": {
+            "x": 70,
+            "y": 220
+          }
+        }
+      }
+    ]
+  }
+}

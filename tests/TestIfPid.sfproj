@@ -1,0 +1,200 @@
+{
+  "project": {
+    "global_variables": [],
+    "io_nodes": [],
+    "name": "TestIfPid",
+    "pous": [
+      {
+        "in_outs": [],
+        "inputs": [],
+        "kind": "program",
+        "locals": [
+          {
+            "name": "Q1",
+            "type": "BOOL",
+            "initial": false
+          }
+        ],
+        "name": "PLC_PRG",
+        "outputs": [],
+        "stateflow_model": {
+          "composition": "OR",
+          "name": "PLC_PRG",
+          "states": [
+            {
+              "actions": {
+                "during": "IF TRUE THEN\n    Q1 := TRUE;\nELSE\n    Q1 := FALSE;\nEND_IF;",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "is_default": true,
+              "name": "state1",
+              "substates": [],
+              "transitions": []
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "is_default": false,
+              "name": "state2",
+              "substates": [],
+              "transitions": []
+            }
+          ]
+        },
+        "table_col_widths": [],
+        "layout": {
+          "PLC_PRG": {
+            "x": 50,
+            "y": 50
+          },
+          "state1": {
+            "x": 70,
+            "y": 100
+          },
+          "state2": {
+            "x": 71,
+            "y": 246
+          }
+        }
+      },
+      {
+        "name": "PID",
+        "kind": "functionblock",
+        "lang": "ST",
+        "stateflow_model": {
+          "name": "PID",
+          "composition": "OR",
+          "states": [
+            {
+              "name": "stMain",
+              "is_default": true,
+              "composition": "OR",
+              "actions": {
+                "entry": "",
+                "during": "// ST code here\n// 1. Ошибка\nERROR := SET_POINT - ACTUAL;\n\n// 2. Защита от деления на ноль\nTN_safe := SEL(TN = 0.0, TN, 0.01);\n\n// 3. Дифференциальная часть (P и D)\nD_part := KP * TV * (ERROR - last_ERROR) / 0.01;\nY_raw := KP * ERROR + I_part + D_part + Y_OFFSET;\nLIMITS_ACTIVE := (Y_raw > Y_MAX) OR (Y_raw < Y_MIN);\n\n// 4. Интеграл с Anti-windup\n// Интегрируем, только если мы не уперлись в предел, ИЛИ если ошибка тянет нас обратно\nIF NOT LIMITS_ACTIVE OR (Y_raw > Y_MAX AND ERROR < 0.0) OR (Y_raw < Y_MIN AND ERROR > 0.0) THEN\n    I_part := I_part + (KP / TN_safe) * ERROR * 0.01;\nEND_IF;\n\n// 5. Сброс (Reset)\nIF RESET THEN\n    I_part := 0.0;\nEND_IF;\n\nlast_ERROR := ERROR;\n\n// 6. Пересчет выхода после изменения интеграла\nY_raw := KP * ERROR + I_part + D_part + Y_OFFSET;\nLIMITS_ACTIVE := (Y_raw > Y_MAX) OR (Y_raw < Y_MIN);\n\n// 7. Ограничение и Ручной режим\nIF MANUAL THEN\n    Y := Y_MANUAL;\nELSE\n    Y := LIMIT(Y_MIN, Y_raw, Y_MAX);\nEND_IF;",
+                "exit": ""
+              },
+              "transitions": [],
+              "substates": []
+            }
+          ]
+        },
+        "inputs": [
+          {
+            "name": "ACTUAL",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "SET_POINT",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "KP",
+            "type": "REAL",
+            "initial": 1
+          },
+          {
+            "name": "TN",
+            "type": "REAL",
+            "initial": 1
+          },
+          {
+            "name": "TV",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "Y_MANUAL",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "Y_OFFSET",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "Y_MIN",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "Y_MAX",
+            "type": "REAL",
+            "initial": 100
+          },
+          {
+            "name": "MANUAL",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "RESET",
+            "type": "BOOL",
+            "initial": false
+          }
+        ],
+        "in_outs": [],
+        "outputs": [
+          {
+            "name": "Y",
+            "type": "REAL",
+            "initial": 0
+          },
+          {
+            "name": "LIMITS_ACTIVE",
+            "type": "BOOL",
+            "initial": false
+          },
+          {
+            "name": "OVERFLOW",
+            "type": "BOOL",
+            "initial": false
+          }
+        ],
+        "locals": [
+          {
+            "name": "I_part",
+            "type": "REAL",
+            "initial": false
+          },
+          {
+            "name": "D_part",
+            "type": "REAL",
+            "initial": false
+          },
+          {
+            "name": "last_ERROR",
+            "type": "REAL",
+            "initial": false
+          },
+          {
+            "name": "Y_raw",
+            "type": "REAL",
+            "initial": false
+          },
+          {
+            "name": "ERROR",
+            "type": "REAL",
+            "initial": false
+          },
+          {
+            "name": "TN_safe",
+            "type": "REAL",
+            "initial": false
+          }
+        ],
+        "layout": {},
+        "table_col_widths": []
+      }
+    ]
+  }
+}
