@@ -1,2 +1,2 @@
-*.SFPROJ linguist-language=JSON
-*.SFPOU linguist-language=JSON
+*.SFPROJ linguist-language=JSON linguist-detectable=true
+*.SFPOU linguist-language=JSON linguist-detectable=true
