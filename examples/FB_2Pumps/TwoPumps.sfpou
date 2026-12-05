@@ -1,0 +1,220 @@
+{
+  "name": "TwoPumps",
+  "kind": "functionblock",
+  "lang": "Stateflow",
+  "stateflow_model": {
+    "name": "TwoPumps",
+    "composition": "AND",
+    "states": [
+      {
+        "name": "stMain",
+        "composition": "OR",
+        "actions": {
+          "entry": "",
+          "during": "",
+          "exit": ""
+        },
+        "transitions": [],
+        "substates": [
+          {
+            "name": "stStop",
+            "composition": "OR",
+            "actions": {
+              "entry": "Pump1 := FALSE; Pump2 := FALSE;",
+              "during": "",
+              "exit": ""
+            },
+            "transitions": [
+              {
+                "condition": "cmdStart AND NOT (Stop1 AND Stop2)",
+                "target": "stRun",
+                "label_x": 147,
+                "label_y": 197,
+                "label_dx": -71,
+                "label_dy": -31
+              }
+            ],
+            "substates": [],
+            "is_default": true
+          },
+          {
+            "name": "stRun",
+            "composition": "OR",
+            "actions": {
+              "entry": "",
+              "during": "",
+              "exit": ""
+            },
+            "transitions": [
+              {
+                "condition": "NOT cmdStart OR Stop1 AND Stop2",
+                "target": "stStop",
+                "label_x": 309,
+                "label_y": 258,
+                "label_width": 112,
+                "label_dx": 72,
+                "label_dy": 36
+              }
+            ],
+            "substates": [
+              {
+                "name": "stRun1",
+                "composition": "OR",
+                "actions": {
+                  "entry": "Pump1 := TRUE;",
+                  "during": "",
+                  "exit": "Pump1 := FALSE;"
+                },
+                "transitions": [
+                  {
+                    "condition": "(Stop1 OR after(WEEK_SEC)) AND NOT Stop2",
+                    "target": "stRun2",
+                    "label_width": 174,
+                    "label_x": 243,
+                    "label_y": 347,
+                    "label_dx": -60,
+                    "label_dy": -22
+                  }
+                ],
+                "substates": [],
+                "is_default": true
+              },
+              {
+                "name": "stRun2",
+                "composition": "OR",
+                "actions": {
+                  "entry": "Pump2 := TRUE;",
+                  "during": "",
+                  "exit": "Pump2 := FALSE;"
+                },
+                "transitions": [
+                  {
+                    "condition": "(Stop2 OR after(WEEK_SEC)) AND NOT Stop1",
+                    "target": "stRun1",
+                    "label_width": 176,
+                    "label_dx": 57,
+                    "label_dy": 19
+                  }
+                ],
+                "substates": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "stCond",
+        "composition": "OR",
+        "actions": {
+          "entry": "",
+          "during": "Stop1 := Alarm1 OR NOT Auto1; Stop2 := Alarm2 OR NOT Auto2;",
+          "exit": ""
+        },
+        "transitions": [],
+        "substates": []
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "Auto1",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "Alarm1",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "Auto2",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "Alarm2",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "cmdStart",
+      "type": "BOOL",
+      "initial": false
+    }
+  ],
+  "in_outs": [],
+  "outputs": [
+    {
+      "name": "Pump1",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "Pump2",
+      "type": "BOOL",
+      "initial": false
+    }
+  ],
+  "locals": [
+    {
+      "name": "Stop1",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "Stop2",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "WEEK_SEC",
+      "type": "INT",
+      "initial": 604800,
+      "comment": "7 дней"
+    }
+  ],
+  "layout": {
+    "TwoPumps": {
+      "x": 50,
+      "y": 50
+    },
+    "stMain": {
+      "x": 63,
+      "y": 125,
+      "w": 699
+    },
+    "stCond": {
+      "x": 282,
+      "y": 21,
+      "w": 217
+    },
+    "stStop": {
+      "x": 259,
+      "y": 170,
+      "w": 253
+    },
+    "stRun": {
+      "x": 95,
+      "y": 355,
+      "w": 626
+    },
+    "stRun1": {
+      "x": 115,
+      "y": 405
+    },
+    "stRun2": {
+      "x": 556,
+      "y": 402
+    }
+  },
+  "table_col_widths": [
+    0,
+    261
+  ],
+  "varTableColWidths": [
+    null,
+    null,
+    89,
+    80
+  ]
+}
