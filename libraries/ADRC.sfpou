@@ -1,0 +1,123 @@
+{
+  "name": "ADRC",
+  "kind": "functionblock",
+  "lang": "ST",
+  "stateflow_model": {
+    "name": "ADRC",
+    "composition": "OR",
+    "states": [
+      {
+        "name": "stMain",
+        "is_default": true,
+        "composition": "OR",
+        "actions": {
+          "entry": "",
+          "during": "// ST code here\n// 1. Оценка ошибки наблюдателя (ESO)\ne := z1 - ACTUAL;\n\n// 2. Обновление наблюдателя (явный метод Эйлера с шагом dt = 0.01)\nz1 := z1 + 0.01 * (z2 - 3.0 * W_O * e);\nz2 := z2 + 0.01 * (z3 - 3.0 * W_O * W_O * e + B0 * Y);\nz3 := z3 + 0.01 * (- W_O * W_O * W_O * e);\n\n// 3. Управляющий закон (PD + компенсация возмущения)\n// (Используем уставку напрямую, без Tracking Differentiator для простоты)\nu0 := W_C * W_C * (SET_POINT - z1) - 2.0 * W_C * z2;\nY_raw := (u0 - z3) / B0;\n\n// 4. Ограничение выхода\nY := LIMIT(Y_MIN, Y_raw, Y_MAX);",
+          "exit": ""
+        },
+        "transitions": [],
+        "substates": []
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "ACTUAL",
+      "type": "REAL",
+      "initial": 0,
+      "comment": "текущее значение"
+    },
+    {
+      "name": "SET_POINT",
+      "type": "REAL",
+      "initial": 1,
+      "comment": "уставка"
+    },
+    {
+      "name": "B0",
+      "type": "REAL",
+      "initial": 1,
+      "comment": "коэффициент усиления объекта (параметр для настройки)"
+    },
+    {
+      "name": "W_C",
+      "type": "REAL",
+      "initial": 1,
+      "comment": "ширина полосы пропускания контроллера"
+    },
+    {
+      "name": "W_O",
+      "type": "REAL",
+      "initial": 1,
+      "comment": "ширина полосы пропускания наблюдателя"
+    },
+    {
+      "name": "Y_MIN",
+      "type": "REAL",
+      "initial": 0,
+      "comment": "ограничения выхода"
+    },
+    {
+      "name": "Y_MAX",
+      "type": "REAL",
+      "initial": 100,
+      "comment": "ограничения выхода"
+    }
+  ],
+  "in_outs": [],
+  "outputs": [
+    {
+      "name": "Y",
+      "type": "REAL",
+      "initial": 0,
+      "comment": "управляющее воздействие"
+    }
+  ],
+  "locals": [
+    {
+      "name": "z1",
+      "type": "REAL",
+      "initial": 0,
+      "comment": "состояние наблюдателя"
+    },
+    {
+      "name": "z2",
+      "type": "REAL",
+      "initial": 0,
+      "comment": "состояние наблюдателя"
+    },
+    {
+      "name": "z3",
+      "type": "REAL",
+      "initial": 0,
+      "comment": "состояние наблюдателя"
+    },
+    {
+      "name": "e",
+      "type": "REAL",
+      "initial": 0,
+      "comment": " ошибка наблюдателя"
+    },
+    {
+      "name": "u0",
+      "type": "REAL",
+      "initial": 0,
+      "comment": "промежуточный управляющий сигнал"
+    },
+    {
+      "name": "Y_raw",
+      "type": "REAL",
+      "initial": 0,
+      "comment": "до ограничения"
+    }
+  ],
+  "layout": {},
+  "table_col_widths": [],
+  "varTableColWidths": [
+    null,
+    null,
+    null,
+    85,
+    217
+  ]
+}
