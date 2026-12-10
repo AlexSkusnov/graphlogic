@@ -1,0 +1,62 @@
+{
+  "name": "TP",
+  "kind": "functionblock",
+  "lang": "ST",
+  "stateflow_model": {
+    "name": "TP",
+    "composition": "OR",
+    "states": [
+      {
+        "name": "stMain",
+        "is_default": true,
+        "composition": "OR",
+        "actions": {
+          "entry": "",
+          "during": "// ST code here\n// 1. Фиксируем передний фронт\nIF IN AND NOT lastIN THEN\n    Q := TRUE;\n    // Запоминаем текущее время (время с начала работы блока)\n    startTime := elapsed(stMain); \nEND_IF;\n\n// 2. Обновляем прошлое состояние\nlastIN := IN;\n\n// 3. Считаем время и проверяем уставку\nIF Q THEN\n    // ET — это разница между текущим временем и временем старта\n    ET := elapsed(stMain) - startTime;\n    \n    // Если время вышло — сбрасываем выход\n    IF ET >= PT THEN\n        Q := FALSE;\n    END_IF;\nELSE\n    // Если таймер не работает, ET сбрасывается, но только если вход уже погас\n    IF NOT IN THEN\n        ET := 0.0;\n    END_IF;\nEND_IF;",
+          "exit": ""
+        },
+        "transitions": [],
+        "substates": []
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "IN",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "PT",
+      "type": "REAL",
+      "initial": 1
+    }
+  ],
+  "in_outs": [],
+  "outputs": [
+    {
+      "name": "Q",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "ET",
+      "type": "REAL",
+      "initial": 0
+    }
+  ],
+  "locals": [
+    {
+      "name": "lastIN",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "startTime",
+      "type": "REAL",
+      "initial": 0
+    }
+  ],
+  "layout": {},
+  "table_col_widths": []
+}
