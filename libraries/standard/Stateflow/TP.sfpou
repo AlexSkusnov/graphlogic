@@ -1,0 +1,146 @@
+{
+  "name": "TP",
+  "kind": "functionblock",
+  "lang": "Stateflow",
+  "stateflow_model": {
+    "name": "TP",
+    "composition": "AND",
+    "states": [
+      {
+        "name": "stRE",
+        "composition": "OR",
+        "actions": {
+          "entry": "",
+          "during": "isRE := IN AND NOT lastIN; lastIN := IN;",
+          "exit": ""
+        },
+        "transitions": [],
+        "substates": []
+      },
+      {
+        "name": "stOutputs",
+        "composition": "OR",
+        "actions": {
+          "entry": "",
+          "during": "",
+          "exit": ""
+        },
+        "transitions": [],
+        "substates": [
+          {
+            "name": "stWait",
+            "composition": "OR",
+            "actions": {
+              "entry": "Q := FALSE;",
+              "during": "IF NOT IN THEN ET := 0; END_IF;",
+              "exit": ""
+            },
+            "transitions": [
+              {
+                "condition": "isRE",
+                "target": "stPulse",
+                "label_dx": -54,
+                "label_dy": -12,
+                "label_width": 60
+              }
+            ],
+            "substates": [],
+            "is_default": true
+          },
+          {
+            "name": "stPulse",
+            "composition": "OR",
+            "actions": {
+              "entry": "Q := TRUE;",
+              "during": "ET := elapsed(stPulse);",
+              "exit": ""
+            },
+            "transitions": [
+              {
+                "condition": "after(PT)",
+                "target": "stWait",
+                "label_width": 78,
+                "label_dx": 41,
+                "label_dy": 20
+              }
+            ],
+            "substates": []
+          }
+        ]
+      }
+    ],
+    "transitions": []
+  },
+  "inputs": [
+    {
+      "name": "IN",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "PT",
+      "type": "REAL",
+      "initial": 1,
+      "comment": "in seconds (>= 0.001)"
+    }
+  ],
+  "in_outs": [],
+  "outputs": [
+    {
+      "name": "Q",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "ET",
+      "type": "REAL",
+      "initial": 0,
+      "comment": "elapsed time (seconds)"
+    }
+  ],
+  "locals": [
+    {
+      "name": "lastIN",
+      "type": "BOOL",
+      "initial": false
+    },
+    {
+      "name": "isRE",
+      "type": "BOOL",
+      "initial": false,
+      "comment": "передний фронт"
+    }
+  ],
+  "layout": {
+    "TP": {
+      "x": 50,
+      "y": 50
+    },
+    "stRE": {
+      "x": 31,
+      "y": 27,
+      "w": 201
+    },
+    "stOutputs": {
+      "x": 32,
+      "y": 149,
+      "w": 632
+    },
+    "stWait": {
+      "x": 53,
+      "y": 194
+    },
+    "stPulse": {
+      "x": 461,
+      "y": 192
+    }
+  },
+  "table_col_widths": [],
+  "varTableColWidths": [
+    null,
+    null,
+    null,
+    73,
+    173
+  ]
+}
