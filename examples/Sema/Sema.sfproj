@@ -1,0 +1,635 @@
+{
+  "project": {
+    "name": "Sema",
+    "pous": [
+      {
+        "inputs": [],
+        "kind": "program",
+        "layout": {
+          "PLC_PRG": {
+            "x": 50,
+            "y": 50
+          },
+          "st1": {
+            "x": 126,
+            "y": 593
+          },
+          "st2": {
+            "x": 121,
+            "y": 707
+          },
+          "st3": {
+            "x": 121,
+            "y": 820
+          },
+          "st4": {
+            "x": 119,
+            "y": 949,
+            "w": 153
+          },
+          "st5": {
+            "x": 292,
+            "y": 590,
+            "w": 80
+          },
+          "st6": {
+            "x": 298,
+            "y": 702,
+            "w": 136
+          },
+          "st7": {
+            "x": 326,
+            "y": 819
+          },
+          "st8": {
+            "x": 309,
+            "y": 936,
+            "w": 204
+          },
+          "stActionIn": {
+            "x": 590,
+            "y": 414,
+            "w": 367
+          },
+          "stActionOut": {
+            "x": 592,
+            "y": 699,
+            "w": 361
+          },
+          "stActionPreOut": {
+            "x": 594,
+            "y": 555,
+            "w": 214
+          },
+          "stActions": {
+            "x": 560,
+            "y": 370,
+            "w": 416
+          },
+          "stAlarm": {
+            "x": 63,
+            "y": 26
+          },
+          "stAuto": {
+            "x": 79,
+            "y": 331,
+            "w": 924
+          },
+          "stInit": {
+            "x": 116,
+            "y": 428,
+            "w": 361
+          },
+          "stManual": {
+            "x": 322,
+            "y": 153
+          },
+          "stRequest": {
+            "x": 94,
+            "y": 377,
+            "w": 430
+          },
+          "stRun": {
+            "x": 61,
+            "y": 125
+          }
+        },
+        "locals": [
+          {
+            "initial": false,
+            "name": "outRequest",
+            "type": "BOOL"
+          },
+          {
+            "name": "fbBlink1",
+            "type": "BLINK"
+          }
+        ],
+        "name": "PLC_PRG",
+        "outputs": [],
+        "stateflow_model": {
+          "composition": "AND",
+          "name": "PLC_PRG",
+          "states": [
+            {
+              "actions": {
+                "during": "q5_Alarm:= s6_iAlarm OR s3_oAlarm OR s8_oLoadingAlarm;",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "stAlarm",
+              "substates": [],
+              "transitions": []
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "stRun",
+              "substates": [
+                {
+                  "actions": {
+                    "during": "q4_iGreen:= false; q3_iRed:= false; q2_oGreen:= false; q1_oRed:= false;",
+                    "entry": "",
+                    "exit": ""
+                  },
+                  "composition": "OR",
+                  "name": "stManual",
+                  "substates": [],
+                  "transitions": [
+                    {
+                      "condition": "s12_Auto",
+                      "label_pos": 0.3108108108108108,
+                      "label_width": 76,
+                      "target": "stAuto",
+                      "label_dx": -49,
+                      "label_dy": -12
+                    }
+                  ]
+                },
+                {
+                  "actions": {
+                    "during": "",
+                    "entry": "",
+                    "exit": ""
+                  },
+                  "composition": "AND",
+                  "is_default": true,
+                  "name": "stAuto",
+                  "substates": [
+                    {
+                      "actions": {
+                        "during": "",
+                        "entry": "",
+                        "exit": ""
+                      },
+                      "composition": "OR",
+                      "name": "stRequest",
+                      "substates": [
+                        {
+                          "actions": {
+                            "during": "",
+                            "entry": "outRequest := false;",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "is_default": true,
+                          "name": "stInit",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "s4_iLoop1",
+                              "label_pos": 0.66,
+                              "label_width": 80,
+                              "target": "st1"
+                            },
+                            {
+                              "condition": "s1_oLoop1",
+                              "label_pos": 0.55,
+                              "label_width": 80,
+                              "target": "st5"
+                            },
+                            {
+                              "condition": "s7_oLoading",
+                              "label_pos": 0.4009433962264151,
+                              "label_width": 86,
+                              "target": "st6"
+                            }
+                          ]
+                        },
+                        {
+                          "actions": {
+                            "during": "",
+                            "entry": "",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "name": "st1",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "s5_iLoop2",
+                              "label_width": 80,
+                              "target": "st2",
+                              "label_pos": 0.35294117647058826
+                            }
+                          ]
+                        },
+                        {
+                          "actions": {
+                            "during": "",
+                            "entry": "",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "name": "st2",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "s2_oLoop2",
+                              "label_width": 86,
+                              "target": "st3",
+                              "label_pos": 0.3176470588235294
+                            }
+                          ]
+                        },
+                        {
+                          "actions": {
+                            "during": "",
+                            "entry": "",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "name": "st3",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "s1_oLoop1",
+                              "label_pos": 0.16030882561269302,
+                              "label_width": 80,
+                              "target": "st4",
+                              "label_dx": 0,
+                              "label_dy": 11
+                            }
+                          ]
+                        },
+                        {
+                          "actions": {
+                            "during": "",
+                            "entry": "",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "name": "st4",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "NOT s1_oLoop1",
+                              "label_pos": 0.05,
+                              "label_width": 104,
+                              "target": "stInit"
+                            }
+                          ]
+                        },
+                        {
+                          "actions": {
+                            "during": "",
+                            "entry": "",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "name": "st5",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "s2_oLoop2",
+                              "label_pos": 0.36363636363636365,
+                              "label_width": 74,
+                              "target": "st6"
+                            }
+                          ]
+                        },
+                        {
+                          "actions": {
+                            "during": "",
+                            "entry": "outRequest := true;",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "name": "st6",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "s5_iLoop2",
+                              "label_width": 76,
+                              "target": "st7"
+                            }
+                          ]
+                        },
+                        {
+                          "actions": {
+                            "during": "",
+                            "entry": "",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "name": "st7",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "s4_iLoop1",
+                              "label_pos": 0.29577464788732394,
+                              "label_width": 76,
+                              "target": "st8"
+                            }
+                          ]
+                        },
+                        {
+                          "actions": {
+                            "during": "",
+                            "entry": "outRequest := false;",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "name": "st8",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "NOT s4_iLoop1",
+                              "label_pos": 0.05,
+                              "label_width": 98,
+                              "target": "stInit"
+                            }
+                          ]
+                        }
+                      ],
+                      "transitions": []
+                    },
+                    {
+                      "actions": {
+                        "during": "",
+                        "entry": "",
+                        "exit": ""
+                      },
+                      "composition": "OR",
+                      "name": "stActions",
+                      "substates": [
+                        {
+                          "actions": {
+                            "during": "q4_iGreen := true; q3_iRed := false; q2_oGreen := false; q1_oRed := true;",
+                            "entry": "",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "is_default": true,
+                          "name": "stActionIn",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "outRequest",
+                              "label_pos": 0.5188215615345765,
+                              "label_width": 88,
+                              "target": "stActionPreOut",
+                              "label_dx": -48,
+                              "label_dy": -11
+                            }
+                          ]
+                        },
+                        {
+                          "actions": {
+                            "during": "q4_iGreen:= false; q3_iRed:= true; fbBlink1(1, 1); q1_oRed:= fbBlink1.OUT;",
+                            "entry": "",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "name": "stActionPreOut",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "after(5)",
+                              "label_pos": 0.5498665628212553,
+                              "label_width": 74,
+                              "target": "stActionOut",
+                              "label_dx": -42,
+                              "label_dy": -12
+                            }
+                          ]
+                        },
+                        {
+                          "actions": {
+                            "during": "q2_oGreen:= true; q1_oRed:= false;",
+                            "entry": "",
+                            "exit": ""
+                          },
+                          "composition": "OR",
+                          "name": "stActionOut",
+                          "substates": [],
+                          "transitions": [
+                            {
+                              "condition": "NOT outRequest",
+                              "label_pos": 0.19963031423290203,
+                              "label_width": 108,
+                              "target": "stActionIn",
+                              "label_dx": 63,
+                              "label_dy": 12
+                            }
+                          ]
+                        }
+                      ],
+                      "transitions": []
+                    }
+                  ],
+                  "transitions": [
+                    {
+                      "condition": "NOT s12_Auto",
+                      "label_pos": 0.32608695652173914,
+                      "label_width": 94,
+                      "target": "stManual",
+                      "label_dx": 56,
+                      "label_dy": 4
+                    }
+                  ]
+                }
+              ],
+              "transitions": []
+            }
+          ]
+        },
+        "table_col_widths": [
+          239,
+          60,
+          112,
+          114,
+          121
+        ],
+        "in_outs": []
+      },
+      {
+        "inputs": [
+          {
+            "initial": 1,
+            "name": "TIMELOW",
+            "type": "REAL"
+          },
+          {
+            "initial": 1,
+            "name": "TIMEHIGH",
+            "type": "REAL"
+          }
+        ],
+        "kind": "functionblock",
+        "layout": {
+          "BLINK": {
+            "x": 50,
+            "y": 50
+          },
+          "stHigh": {
+            "x": 132,
+            "y": 103
+          },
+          "stLow": {
+            "x": 141,
+            "y": 283
+          },
+          "state1": {
+            "x": 70,
+            "y": 100
+          },
+          "state2": {
+            "x": 70,
+            "y": 220
+          }
+        },
+        "locals": [],
+        "name": "BLINK",
+        "outputs": [
+          {
+            "initial": false,
+            "name": "OUT",
+            "type": "BOOL"
+          }
+        ],
+        "stateflow_model": {
+          "composition": "OR",
+          "name": "BLINK",
+          "states": [
+            {
+              "actions": {
+                "during": "",
+                "entry": "out := true;",
+                "exit": "out := false;"
+              },
+              "composition": "OR",
+              "is_default": true,
+              "name": "stHigh",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "after(TIMEHIGH)",
+                  "label_pos": 0.33783783783783783,
+                  "label_width": 114,
+                  "target": "stLow"
+                }
+              ]
+            },
+            {
+              "actions": {
+                "during": "",
+                "entry": "",
+                "exit": ""
+              },
+              "composition": "OR",
+              "name": "stLow",
+              "substates": [],
+              "transitions": [
+                {
+                  "condition": "after(TIMELOW)",
+                  "label_pos": 0.22972972972972974,
+                  "label_width": 104,
+                  "target": "stHigh"
+                }
+              ]
+            }
+          ]
+        },
+        "in_outs": []
+      }
+    ],
+    "global_variables": [
+      {
+        "initial": false,
+        "io_kind": "DI",
+        "name": "s1_oLoop1",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DI",
+        "name": "s2_oLoop2",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DI",
+        "name": "s3_oAlarm",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DI",
+        "name": "s4_iLoop1",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DI",
+        "name": "s5_iLoop2",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DI",
+        "name": "s6_iAlarm",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DI",
+        "name": "s7_oLoading",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DI",
+        "name": "s8_oLoadingAlarm",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DI",
+        "name": "s12_Auto",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DO",
+        "name": "q5_Alarm",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DO",
+        "name": "q4_iGreen",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DO",
+        "name": "q3_iRed",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DO",
+        "name": "q2_oGreen",
+        "type": "BOOL"
+      },
+      {
+        "initial": false,
+        "io_kind": "DO",
+        "name": "q1_oRed",
+        "type": "BOOL"
+      }
+    ],
+    "io_nodes": [],
+    "tree_col_widths": [
+      150,
+      150,
+      150
+    ]
+  }
+}
