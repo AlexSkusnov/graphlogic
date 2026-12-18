@@ -1,0 +1,46 @@
+cradle:
+  direct:
+    arguments:
+      - -iapp
+      - -iapp-runtime
+      - -Wno-missing-home-modules
+      - -package
+      - aeson
+      - -package
+      - aeson-pretty
+      - -package
+      - base
+      - -package
+      - bytestring
+      - -package
+      - containers
+      - -package
+      - directory
+      - -package
+      - filepath
+      - -package
+      - http-types
+      - -package
+      - megaparsec
+      - -package
+      - network
+      - -package
+      - parser-combinators
+      - -package
+      - scientific
+      - -package
+      - scotty
+      - -package
+      - stm
+      - -package
+      - text
+      - -package
+      - time
+      - -package
+      - wai
+      - -package
+      - wai-websockets
+      - -package
+      - warp
+      - -package
+      - websockets
